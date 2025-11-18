@@ -169,6 +169,4 @@ public class DateTimeIntervalTests
             { interval1, interval6, false },
         };
     }
-
-
 }
