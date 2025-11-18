@@ -12,6 +12,14 @@ public class TextUtilTest
         Assert.Equal(expected, result);
     }
 
+    [Theory]
+    [MemberData(nameof(CountVowelsParams))]
+    public void Can_count_vowels(string input, int expected)
+    {
+        int result = TextUtil.CountVowels(input);
+        Assert.Equal(expected, result);
+    }
+
     public static TheoryData<string, string[]> SplitIntoWordParams()
     {
         return new TheoryData<string, string[]>
@@ -63,6 +71,37 @@ public class TextUtilTest
             { "'a-b'", ["a-b"] },
             { "--", [] },
             { "'", [] },
+        };
+    }
+
+    public static TheoryData<string, int> CountVowelsParams()
+    {
+        return new TheoryData<string, int>
+        {
+            // Примеры
+            { "The quick brown fox jumps over the lazy dog.", 12 },
+            { "Съешь же ещё этих мягких французских булок, да выпей чаю.", 18 },
+
+            // строка без гласных, английские
+            { "bcdfghjklmnpqrstvwxz", 0 },
+            { "BCDFGHJKLMNPQRSTVWXZ", 0 }, // верхний регистр
+
+            // строка без гласных, русские
+            { "бвгджзйклмнпрстфхцчшщъь", 0 },
+            { "БВГДЖЗЙКЛМНПРСТФХЦЧШЩЪЬ", 0 }, // верхний регистр
+
+            // только гласные
+            { "aeiouyаеёиоуыэюя", 16 },
+            { "AEIOUАYЁЁИОУЫЭЮЯ", 16 }, // верхний регистр
+
+            // Пустые строки, пробелы, знаки препинания, цифры и др. символы
+            { null!, 0 },
+            { "", 0 },
+            { "   \t\n", 0 },
+            { "!?.,;:", 0 },
+            { "@#$%^&-*+*=_/|<>()`~'", 0 },
+            { "1234567890", 0 },
+            { "\"\\", 0 },
         };
     }
 }

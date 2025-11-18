@@ -4,6 +4,12 @@ namespace StringLib;
 
 public static class TextUtil
 {
+    private static readonly Dictionary<string, string> VowelsByLanguage = new()
+    {
+        { "en", "aeiouy" },
+        { "ru", "аеёиоуыэюя" },
+    };
+
     public static List<string> SplitIntoWords(string text)
     {
         if (string.IsNullOrEmpty(text))
@@ -21,5 +27,17 @@ public static class TextUtil
         return regex.Matches(text)
             .Select(match => match.Value)
             .ToList();
+    }
+
+    public static int CountVowels(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return 0;
+        }
+
+        HashSet<char> allVowels = [.. string.Concat(VowelsByLanguage.Values)];
+
+        return text.ToLowerInvariant().Count(x => allVowels.Contains(x));
     }
 }
